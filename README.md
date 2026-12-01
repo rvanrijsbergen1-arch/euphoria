@@ -30,8 +30,8 @@ Pushes to `main` publish a `test-build` prerelease; `release/x.y.z` branches cre
 ## Licensing
 
 Same license server as HDMM, CEMM and The Final Master (3-day trial, then a serial).
-`productId` in `Source/plugin/Licensing.h` is **0** until Euphoria is registered on the server, so activation is refused
-("not connected to the store yet") and only the trial works.
+`productId` in `Source/plugin/Licensing.h` is **5** (EUP- serials on ephoric.nl, see `functions/_lib/plugins.js` in the site repo).
+Release: Friday 18 Dec 2026, 17:00 CET, solo €9,99 and in a bundle with Chords & Leads Wizard (€14,99).
 
 ## Files
 

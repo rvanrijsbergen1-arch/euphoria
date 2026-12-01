@@ -26,9 +26,7 @@ struct LicenseConfig
     // Must match STORE_ID / PRODUCT_ID in the website's functions/_lib/licenses.js. 0 = not configured:
     // any key is refused, so a build can never be unlocked by accident.
     static constexpr juce::int64 storeId = 1;
-    // 0 until Euphoria is registered on the license server (functions/_lib/licenses.js); then set its product id here.
-    // 1 = HDMM, 2 = CEMM, 3 = The Final Master. Until then the 3-day trial works and activation says "not connected yet".
-    static constexpr juce::int64 productId = 0;
+    static constexpr juce::int64 productId = 5;   // 1 = HDMM, 2 = CEMM, 3 = The Final Master, 4 = Chords & Leads Wizard, 5 = EUPHORIA (server: functions/_lib/plugins.js)
     static constexpr const char* serverUrl = "https://www.ephoric.nl/api/license/";
     static constexpr const char* buyUrl = "https://www.ephoric.nl/shop/";
     static constexpr const char* accountUrl = "https://www.ephoric.nl/account/";
