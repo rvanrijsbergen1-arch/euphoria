@@ -176,7 +176,10 @@ jobs:
             codesign --force --deep --sign - "$b"
           done
           mkdir -p dist
-          pkgbuild --root "$ROOT" --identifier com.ephoric.euphoria --version "${V%%-*}" --install-location / "dist/Euphoria-$V-macOS.pkg"
+          # install exactly where they belong: no bundle relocation (macOS would otherwise "update" a copy found elsewhere)
+          pkgbuild --analyze --root "$ROOT" comp.plist
+          python3 -c "import plistlib; d=plistlib.load(open('comp.plist','rb')); [b.__setitem__('BundleIsRelocatable', False) for b in d]; plistlib.dump(d, open('comp.plist','wb')); print(len(d), 'bundles, not relocatable')"
+          pkgbuild --root "$ROOT" --component-plist comp.plist --identifier com.ephoric.euphoria --version "${V%%-*}" --install-location / "dist/Euphoria-$V-macOS.pkg"
 
       - name: Push logs (ci-logs-mac branch)
         if: always()
