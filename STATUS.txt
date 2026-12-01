@@ -1,0 +1,6 @@
+commit=807d8cbfe021e6523211e405bbe25e05190031bd
+run=13
+linux=success
+windows=success
+macos=success
+url=https://github.com/rvanrijsbergen1-arch/euphoria/actions/runs/46698935298
