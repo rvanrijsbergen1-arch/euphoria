@@ -199,6 +199,16 @@ jobs:
           make_latest: false
           files: dist/*.pkg
 
+      - name: Draft release (release branch)
+        if: startsWith(github.ref, 'refs/heads/release/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: "Euphoria ${{ steps.version.outputs.version }}"
+          draft: true
+          files: dist/*.pkg
+
   status:
     name: Report status to the ci-status branch
     runs-on: ubuntu-latest
